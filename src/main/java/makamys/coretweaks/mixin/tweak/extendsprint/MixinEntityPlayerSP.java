@@ -2,6 +2,7 @@ package makamys.coretweaks.mixin.tweak.extendsprint;
 
 import net.minecraft.client.entity.EntityPlayerSP;
 
+import org.spongepowered.asm.mixin.Dynamic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
@@ -16,7 +17,7 @@ abstract class MixinEntityPlayerSP {
         return Integer.MAX_VALUE / 2;
     }
 
-    // PlayerAPI compat
+    @Dynamic(value = "PlayerAPI compat")
     @ModifyConstant(method = "localSetSprinting", constant = @Constant(intValue = 600), remap = false, expect = 0)
     private int modifySprintTime_PlayerAPI(int original) {
         // Let's set it to be in the middle in case someone decides to increment it.
