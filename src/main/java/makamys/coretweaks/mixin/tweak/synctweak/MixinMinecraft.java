@@ -10,11 +10,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 abstract class MixinMinecraft {
 
     @Redirect(
-        method = "Lnet/minecraft/client/Minecraft;runGameLoop()V",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/Minecraft;isFramerateLimitBelowMax()Z",
-            remap = false))
+        method = "runGameLoop()V",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;isFramerateLimitBelowMax()Z"))
     public boolean redirectIsFramelimitBelowMax(Minecraft minecraft) {
         return false;
     }
